@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Missie AAAd - Commandocentrum</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+   <!-- <a href="teampink.png" rel="logoteam" target="_blank"></a>-->
+    <a href="AASA_logo.png" rel="logoteam" target="_blank"></a>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="cosmos-bg">
+    <div class="stars stars-1"></div>
+    <div class="stars stars-2"></div>
+    <div class="stars stars-3"></div>
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
+    <div class="grid-overlay"></div>
+</div>
+
+<header class="header">
+    <div class="header-left">
+        <div class="logo"></div>
+        <div class="header-title">
+            <h1>COMMANDOCENTRUM</h1>
+            <p>Module 4: Vlag Planten</p>
+        </div>
+    </div>
+    <div class="status-indicator offline" id="status-indicator">
+        <span class="status-dot"></span>
+        <span id="status-text">Offline</span>
+    </div>
+</header>
+
+<nav class="tabs">
+    <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+    <button class="tab-btn" data-tab="database">Database Records</button>
+    <button class="tab-btn" data-tab="console">Log Console</button>
+</nav>
+
+<section id="tab-dashboard" class="tab-content active">
+    <div class="dashboard-grid">
+        <div class="panel">
+            <div class="panel-title">Dashboard Sensordata Live</div>
+
+            <div class="distance-box">
+                <div class="label">ACTUELE AFSTAND TOT BOSSCHE BOL</div>
+                <div>
+                    <span id="distance-value" class="distance-value">--</span><span class="distance-unit">cm</span>
+                </div>
+            </div>
+
+            <div class="measurements-label">AFSTAND (TOT BOSSCHE BOL):</div>
+            <div class="measurements" id="measurements-container"></div>
+
+            <div class="team-leden-grid" id="team-leden-container">[ Team Leden ]</div>
+            <p class="team-leden-hint">Astronautical Mechanical Engineer: Leoniek</p>
+            <p class="team-leden-hint">Astronautical Mechanical Engineer: Sem</p>
+            <p class="team-leden-hint">Astronautical Software Engineer: Manar</p>
+            <p class="team-leden-hint">Astronautical Software Engineer: Patrycja</p>
+        </div>
+
+        <div class="panel">
+            <div class="panel-title">Actie Panel</div>
+            <p class="action-intro">
+                Stuur een command naar AAAdlander.
+            </p>
+
+            <button class="action-btn" data-action="Sensor_uitklappen">Uitklappen Sensor</button>
+            <button class="action-btn" data-action="Afstand_meten" disabled>Afstandssensor Activeren</button>
+            <button class="action-btn" data-action="Vlag_uitschuiven" disabled>Vlag Uitschuiven</button>
+            <button class="action-btn primary" data-action="Vlag_planten" disabled>Vlag Planten</button>
+            <button class="action-btn" data-action="Sensor_inklappen" disabled>Afstandssensor Inklappen</button>
+            <button class="action-btn" data-action="Systeem_inschuiven" disabled>Systeem Inschuiven</button>
+
+            <div class="manual-title">HANDMATIGE BESTURING</div>
+            <div class="dpad">
+                <button class="dpad-btn up"    data-action="MANUAL_UP" disabled>&#9650;</button>
+                <button class="dpad-btn down"  data-action="MANUAL_DOWN" disabled>&#9660;</button>
+            </div>
+            <div class="manual-hint">Toetsenbord: &#9650; &#9660; &nbsp;/&nbsp; W S</div>
+        </div>
+    </div>
+</section>
+
+<section id="tab-database" class="tab-content">
+    <div class="panel" style="height: 100%;">
+        <div class="db-panel-header">
+            <div class="panel-title">Database - Missielogboek</div>
+        </div>
+        <div class="db-scroll-wrapper">
+            <table class="db-table">
+                <thead>
+                <tr>
+                    <th style="width: 20%">ID</th>
+                    <th style="width: 40%">Tijdstip</th>
+                    <th style="width: 40%">Sensor Waarde (cm)</th>
+                </tr>
+                </thead>
+                <tbody id="db-tbody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section id="tab-console" class="tab-content">
+    <div class="panel" style="height: 100%;">
+        <div class="panel-title">Log Console - Live Systeem Output</div>
+        <div id="console" class="console">
+        </div>
+    </div>
+</section>
+
+<script src="https://sql.js.org/dist/sql-wasm.js"></script>
+<script type="module" src="main.js"></script>
+
+</body>
+</html>
