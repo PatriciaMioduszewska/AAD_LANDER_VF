@@ -10,6 +10,8 @@ When commands hit the backend server, they get broadcast to the interactive web 
 
 ***Real-Time Telemetry Dashboard***: A responsive web interface (index.html, ui.js, style.css) displaying live sensor readings, "mission" status, branded with official AASA and Team Pink logo.
 
+<img src="./interface.png" width=75%>
+
 ***Wireless nRF24 Radio Link***: Bi-directional communication between the lander and the command station using low-latency nRF24 transceiver modules.
 
 ***Autonomous & Remote Actuation***: Arduino C++ firmware (ArduinoCode/) interfacing with:
